@@ -863,39 +863,43 @@
       giftStatus.className = `gift-status ${type}`.trim();
     }
 
-    async function sendGift(gift){
-      if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR')){
-        setGiftStatus('ยังไม่ได้ใส่ลิงก์ Google Apps Script ในไฟล์ index.html', 'error');
-        return;
-      }
+    
+async function sendGift(gift){
+  if(!GOOGLE_SCRIPT_URL){
+    setGiftStatus('ยังไม่ได้ตั้งค่า Apps Script', 'error');
+    return;
+  }
 
-      submitGift.disabled = true;
-      setGiftStatus('กำลังส่ง...');
+  submitGift.disabled = true;
+  setGiftStatus('กำลังส่ง...');
 
-      try{
-        const payload = new URLSearchParams({
-          gift,
-          pageUrl: location.href,
-          sentAt: new Date().toLocaleString('th-TH'),
-          userAgent: navigator.userAgent
-        });
+  try{
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers:{
+        'Content-Type':'application/json'
+      },
+      body: JSON.stringify({
+        name: 'kanokrat',
+        gift: gift,
+        sentAt: new Date().toLocaleString('th-TH'),
+        pageUrl: location.href
+      })
+    });
 
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: payload
-        });
+    setGiftStatus('ส่งเข้าเมลเรียบร้อยแล้ว 🎁', 'ok');
+    giftInput.value = '';
 
-        setGiftStatus('ส่งเข้าเมลเรียบร้อยแล้ว 🎁', 'ok');
-        giftInput.value = '';
-      } catch(error){
-        setGiftStatus('ส่งไม่สำเร็จ ลองเช็กลิงก์ Apps Script อีกครั้ง', 'error');
-      } finally {
-        submitGift.disabled = false;
-      }
-    }
+  } catch(error){
+    console.error(error);
+    setGiftStatus('ส่งไม่สำเร็จ', 'error');
+  } finally {
+    submitGift.disabled = false;
+  }
+}
 
-    blowBtn.addEventListener('click', async () => {
+blowBtn.addEventListener('click', async () => {
       if(!listening){
         await startListening();
         if(listening){
