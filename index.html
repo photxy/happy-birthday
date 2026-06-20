@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy 18th Birthday — kanokrat</title>
+  <meta name="description" content="เว็บอวยพรวันเกิด เป่าเทียนด้วยไมโครโฟน และส่งสิ่งที่อยากได้เข้าอีเมล" />
+  <style>
+    :root{
+      --bg:#fff2f8;
+      --card:#fff;
+      --cake1:#ffd4e3;
+      --cake2:#ff9eb9;
+      --cake3:#ff7fa1;
+      --frost:#fff9fc;
+      --plate:#fff;
+      --accent:#ff4f7b;
+      --accent2:#ff9bb3;
+      --gold:#ffd66b;
+      --lav:#b89cff;
+      --mint:#91f0d1;
+      --muted:#746778;
+      --text:#57233a;
+      --ok:#3ba66b;
+      --danger:#d14b61;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(255,214,107,.55) 0%, transparent 28%),
+        radial-gradient(circle at 82% 16%, rgba(184,156,255,.42) 0%, transparent 30%),
+        radial-gradient(circle at 54% 88%, rgba(145,240,209,.38) 0%, transparent 34%),
+        linear-gradient(135deg,#fff2f8 0%,#fff8df 48%,#f4ecff 100%);
+      font-family:"Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+      color:var(--muted);
+      overflow-x:hidden;
+    }
+
+    .stage{
+      width:100%;
+      max-width:1040px;
+      padding:24px;
+      display:flex;
+      gap:20px;
+      align-items:flex-start;
+      justify-content:center;
+    }
+
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,251,253,.78));
+      backdrop-filter:blur(16px);
+      border-radius:32px;
+      padding:26px;
+      box-shadow:0 22px 60px rgba(146, 75, 100, .20);
+      width:690px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      border:1px solid rgba(255,255,255,.88);
+    }
+
+    h1{
+      margin:0 0 6px;
+      font-size:34px;
+      line-height:1.15;
+      letter-spacing:.4px;
+      text-shadow:0 2px 0 rgba(255,255,255,.85);
+      color:var(--text);
+      text-align:center;
+    }
+
+    p.lead{
+      margin:0 0 18px;
+      color:#8a7b8a;
+      text-align:center;
+      line-height:1.55;
+    }
+
+    .cake-wrap{
+      position:relative;
+      width:500px;
+      max-width:100%;
+      height:405px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:14px;
+    }
+
+    .plate{
+      position:absolute;
+      bottom:20px;
+      width:430px;
+      max-width:92%;
+      height:76px;
+      background:linear-gradient(180deg,#fff,#f3eef8 70%,#e9e3f1);
+      border-radius:50%;
+      box-shadow:0 18px 34px rgba(112,66,90,.13), inset 0 8px 16px rgba(255,255,255,.55);
+      z-index:1;
+    }
+
+    .cake{
+      width:390px;
+      max-width:90%;
+      height:235px;
+      border-radius:30px 30px 42px 42px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.28) 0 2px,transparent 2px),
+        linear-gradient(180deg,var(--cake1) 0 44%,#ffb3ca 44% 48%,var(--cake2) 48% 73%,#f66f99 73% 77%,var(--cake3) 77% 100%);
+      position:absolute;
+      bottom:58px;
+      z-index:4;
+      box-shadow:0 22px 45px rgba(157,69,99,.20), inset 0 -16px 30px rgba(135,31,67,.08);
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      flex-direction:column;
+      padding:0 20px 28px;
+      overflow:hidden;
+      border:3px solid rgba(255,255,255,.65);
+    }
+
+    .cake:before{
+      content:"";
+      position:absolute;
+      left:18px;
+      right:18px;
+      top:18px;
+      height:54px;
+      border-radius:999px;
+      background:linear-gradient(180deg,#fff,#fff0f7);
+      box-shadow:
+        22px 28px 0 -10px #fff0f7,
+        70px 32px 0 -12px #fff,
+        118px 30px 0 -10px #fff0f7,
+        166px 34px 0 -13px #fff,
+        218px 31px 0 -11px #fff0f7,
+        270px 33px 0 -13px #fff;
+      z-index:1;
+    }
+
+    .cake:after{
+      content:"";
+      position:absolute;
+      left:26px;
+      right:26px;
+      bottom:84px;
+      height:12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.42);
+      box-shadow:0 64px 0 rgba(255,255,255,.26);
+      z-index:1;
+    }
+
+    .frost{
+      position:absolute;
+      top:84px;
+      width:86%;
+      height:22px;
+      background:linear-gradient(180deg,#fff,#ffeaf4);
+      border-radius:999px;
+      box-shadow:inset 0 2px 4px rgba(0,0,0,.04);
+      z-index:2;
+    }
+
+    .cake .message{
+      font-weight:900;
+      color:#7b2840;
+      letter-spacing:.2px;
+      font-size:20px;
+      text-align:center;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.30);
+      z-index:3;
+      text-shadow:0 1px 0 rgba(255,255,255,.85);
+    }
+
+    .candles{
+      position:absolute;
+      top:60px;
+      display:flex;
+      gap:4px;
+      z-index:10;
+      left:50%;
+      transform:translateX(-50%);
+      padding:0 6px;
+      width:360px;
+      max-width:86%;
+      flex-wrap:nowrap;
+      justify-content:center;
+      align-items:flex-end;
+    }
+
+    .candle{
+      width:14px;
+      height:48px;
+      background:repeating-linear-gradient(45deg,#fff 0 8px,#ffe0ed 8px 15px);
+      border-radius:5px 5px 3px 3px;
+      position:relative;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      cursor:pointer;
+      transition:transform .18s ease, opacity .18s ease;
+      box-shadow:0 4px 10px rgba(0,0,0,.08);
+      border:1px solid rgba(255,255,255,.8);
+    }
+
+    .candle:active{transform:translateY(2px) scale(.99)}
+    .candle.out{opacity:.75}
+
+    .wick{
+      position:absolute;
+      top:-6px;
+      width:4px;
+      height:6px;
+      background:#2b2b2b;
+      border-radius:2px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:4;
+    }
+
+    .flame{
+      position:absolute;
+      top:-20px;
+      left:50%;
+      transform:translateX(-50%) scale(1);
+      width:15px;
+      height:22px;
+      border-radius:50% 50% 45% 45%;
+      background:radial-gradient(circle at 50% 45%, #fff9b8 0 18%, #ffd84d 30%, #ff8b2f 68%, transparent 72%);
+      filter:drop-shadow(0 0 12px #ff9c37);
+      transform-origin:50% 90%;
+      animation:flicker 360ms infinite alternate;
+      z-index:4;
+    }
+
+    .candle.out .flame{
+      opacity:0;
+      transform:translateX(-50%) scale(.15) translateY(8px);
+      transition:all .35s ease;
+      animation:none;
+    }
+
+    .candle-label{
+      display:none;
+    }
+
+    @keyframes flicker{
+      from{transform:translateX(-50%) scale(1) rotate(-3deg)}
+      to{transform:translateX(-50%) scale(1.08) rotate(4deg)}
+    }
+
+    .controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    button{
+      background:linear-gradient(180deg,var(--accent),#ff4567);
+      color:#fff;
+      border:0;
+      padding:12px 16px;
+      border-radius:999px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 6px 16px rgba(255,88,120,.18);
+      font-family:inherit;
+      transition:transform .15s ease, opacity .15s ease;
+    }
+
+    button:hover{transform:translateY(-1px)}
+    button:disabled{opacity:.62; cursor:not-allowed; transform:none}
+    button.btn-muted{background:linear-gradient(180deg,#fff,#f7f7fb); color:var(--muted); box-shadow:0 6px 16px rgba(0,0,0,.06)}
+
+    .info{
+      font-size:13px;
+      color:#7a6f7a;
+      min-width:210px;
+      text-align:center;
+    }
+
+    .side{
+      width:300px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .panel{
+      background:rgba(255,255,255,.82);
+      backdrop-filter:blur(14px);
+      padding:16px;
+      border-radius:22px;
+      box-shadow:0 8px 24px rgba(0,0,0,.06);
+      font-size:14px;
+      border:1px solid rgba(255,255,255,.8);
+    }
+
+    .panel-title{font-weight:800;margin-bottom:10px;color:#5d2c3d}
+    .slider-row{display:flex;align-items:center;gap:8px;margin:8px 0}
+    .slider-row div{width:110px}
+    input[type=range]{width:100%}
+    .hint{font-size:13px;color:#8b7a88;margin-top:6px;line-height:1.45}
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(55,32,45,.30);
+      backdrop-filter:blur(4px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:999;
+      padding:18px;
+    }
+
+    .modal.show{display:flex}
+
+    .modal-inner{
+      width:min(440px, 94vw);
+      background:#fff;
+      border-radius:22px;
+      padding:22px;
+      text-align:center;
+      box-shadow:0 16px 54px rgba(0,0,0,.18);
+      animation:pop .24s ease-out;
+    }
+
+    @keyframes pop{
+      from{transform:scale(.92); opacity:0}
+      to{transform:scale(1); opacity:1}
+    }
+
+    .modal-inner h2{
+      margin:0 0 8px;
+      color:#7b2840;
+      font-size:24px;
+    }
+
+    .modal-inner p{line-height:1.6;margin:0 0 10px}
+
+    .gift-box{
+      margin-top:16px;
+      padding:14px;
+      border-radius:16px;
+      background:#fff7fb;
+      border:1px solid #ffe0eb;
+      text-align:left;
+    }
+
+    .gift-box label{
+      display:block;
+      margin-bottom:8px;
+      color:#643047;
+      font-weight:800;
+    }
+
+    .gift-box input{
+      width:100%;
+      padding:11px 12px;
+      border-radius:999px;
+      border:1px solid #e3c8d2;
+      font:inherit;
+      outline:none;
+      background:#fff;
+    }
+
+    .gift-box input:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(255,107,129,.12)}
+
+    .gift-actions{
+      display:flex;
+      gap:8px;
+      margin-top:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .gift-status{
+      font-size:13px;
+      color:#76576a;
+      line-height:1.4;
+      flex:1;
+      min-width:160px;
+    }
+
+    .gift-status.ok{color:var(--ok);font-weight:800}
+    .gift-status.error{color:var(--danger);font-weight:800}
+
+
+
+    .sparkle-layer{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      z-index:2;
+      color:#ff6b93;
+      font-size:28px;
+    }
+
+    .sparkle-layer span{
+      position:absolute;
+      animation:floaty 3.2s ease-in-out infinite alternate;
+      text-shadow:0 6px 16px rgba(255,80,123,.22);
+    }
+
+    .sparkle-layer span:nth-child(1){left:8%;top:20%;animation-delay:.1s}
+    .sparkle-layer span:nth-child(2){right:10%;top:18%;animation-delay:.8s;color:#b89cff}
+    .sparkle-layer span:nth-child(3){left:14%;bottom:34%;animation-delay:1.2s;color:#ffd66b}
+    .sparkle-layer span:nth-child(4){right:12%;bottom:28%;animation-delay:.4s;font-size:24px}
+
+    @keyframes floaty{
+      from{transform:translateY(0) rotate(-6deg);opacity:.72}
+      to{transform:translateY(-14px) rotate(8deg);opacity:1}
+    }
+
+    .age-badge{
+      position:absolute;
+      top:104px;
+      left:50%;
+      transform:translateX(-50%);
+      width:72px;
+      height:72px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:#7b2840;
+      font-size:34px;
+      font-weight:900;
+      background:radial-gradient(circle at 35% 25%,#fff,#ffe7a5 55%,#ffc94a);
+      border:4px solid rgba(255,255,255,.9);
+      box-shadow:0 10px 22px rgba(125,65,35,.16);
+      z-index:4;
+    }
+
+    .sprinkles{
+      position:absolute;
+      inset:28px 30px auto;
+      height:118px;
+      z-index:2;
+      opacity:.8;
+      background-image:
+        radial-gradient(circle,#ff4f7b 0 2px,transparent 2.5px),
+        radial-gradient(circle,#b89cff 0 2px,transparent 2.5px),
+        radial-gradient(circle,#55d9b5 0 2px,transparent 2.5px),
+        radial-gradient(circle,#ffd66b 0 2px,transparent 2.5px);
+      background-size:42px 28px,38px 26px,46px 32px,34px 24px;
+      background-position:0 0,14px 8px,26px 18px,8px 20px;
+      pointer-events:none;
+    }
+
+    .birthday-note{
+      padding:10px 12px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#fff7fb,#fff1d8);
+      color:#6b3149;
+      line-height:1.45;
+      margin-bottom:10px;
+      border:1px solid rgba(255,210,226,.8);
+    }
+
+    .modal-inner{
+      background:
+        radial-gradient(circle at 18% 0%,rgba(255,214,107,.38),transparent 30%),
+        radial-gradient(circle at 86% 10%,rgba(184,156,255,.28),transparent 32%),
+        #fff;
+    }
+
+    #confettiCanvas{
+      position:fixed;
+      left:0;
+      top:0;
+      pointer-events:none;
+      z-index:998;
+      display:none;
+    }
+
+    @media (max-width:880px){
+      body{align-items:flex-start}
+      .stage{flex-direction:column;align-items:center;padding:14px}
+      .card,.side{width:100%}
+      .cake-wrap{height:360px}
+      .cake{width:340px;height:218px;bottom:54px}
+      .candles{top:55px;width:320px;gap:3px}
+      .candle{width:12px;height:44px}
+      .age-badge{top:100px}
+      h1{font-size:22px}
+      .info{min-width:unset;width:100%}
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="card" aria-label="Happy birthday cake">
+      <h1>Happy Birthday kanokrat! 🥳</h1>
+      <p class="lead">กดที่เทียนเพื่อดับทีละเล่ม หรือกดปุ่ม “เป่า!” แล้วเป่าใส่ไมโครโฟนเพื่อดับทั้งหมด</p>
+
+      <div class="cake-wrap">
+        <div class="sparkle-layer" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>🎈</span></div>
+        <div class="candles" id="candlesRow" title="คลิกที่เทียนเพื่อดับ"></div>
+        <div class="cake" id="cake">
+          <div class="age-badge">18</div>
+          <div class="frost"></div>
+          <div class="sprinkles" aria-hidden="true"></div>
+          <div class="message" id="cakeMessage">สุขสันต์วันเกิด 18 ปี 🎂</div>
+        </div>
+        <div class="plate"></div>
+      </div>
+
+      <div class="controls">
+        <button id="blowBtn" type="button">เป่า! (ใช้ไมโครโฟน)</button>
+        <button class="btn-muted" id="resetBtn" type="button">เริ่มใหม่</button>
+        <div class="info" id="micStatus">ไมโครโฟน: ยังไม่เชื่อมต่อ</div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="panel">
+        <div class="panel-title">ตั้งค่า</div>
+        <div class="birthday-note">เทียนถูกตั้งไว้เป็น <strong>18 เล่ม</strong> สำหรับวันเกิด 18 ปี</div>
+        <input type="hidden" id="countRange" value="18" />
+        <div class="slider-row">
+          <div>ความไวการเป่า</div>
+          <input type="range" id="sensitivity" min="1" max="100" value="40" />
+        </div>
+        <div class="hint">เปลี่ยนจำนวนเทียนแล้วระบบจะรีเซ็ตอัตโนมัติ ส่วนความไวจะมีผลตอนกดเป่าครั้งถัดไป</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">วิธีใช้</div>
+        <ol style="padding-left:18px;margin:0 0 8px;line-height:1.55">
+          <li>คลิกที่เทียนเพื่อดับทีละเล่ม</li>
+          <li>หรือกด <strong>เป่า!</strong> แล้วอนุญาตไมโครโฟน</li>
+          <li>เมื่อเทียนดับครบ จะขึ้นคำอวยพรและช่องส่งของขวัญ</li>
+        </ol>
+        <div class="hint">ถ้าไมค์ใช้ไม่ได้ ให้คลิกเทียนแทนได้เลย</div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 id="modalTitle">Happy 18th Birthday kanokrat 🎉</h2>
+      <p id="modalText">ขอให้ปีนี้เป็นปีที่ดีมีความสุขมากๆและยิ้มเยอะๆนะ ไอ่หมูอู๊ดๆ 🌟</p>
+
+      <form class="gift-box" id="giftForm">
+        <label for="giftInput">อยากได้อะไรเป็นของขวัญวันเกิด?</label>
+        <input id="giftInput" name="gift" type="text" maxlength="200" placeholder="พิมพ์สิ่งที่อยากได้..." autocomplete="off" />
+        <div class="gift-actions">
+          <button id="submitGift" type="submit">ส่ง 🎁</button>
+          <span class="gift-status" id="giftStatus">พิมพ์แล้วกดส่งได้เลย</span>
+        </div>
+      </form>
+
+      <button id="closeModal" type="button" style="margin-top:12px;background:linear-gradient(180deg,#6b9,#3ba)">ปิด</button>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <script>
+    // ใส่ลิงก์ Web App จาก Google Apps Script ตรงนี้
+    // ตัวอย่าง: const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/xxxxxxxx/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx_yrUuXNYaLXfLKMbtj8hGrCnTHc55mNzhmWEyLLOaP3BWOhfTwr_UoP5LXpA77Uw7/exec';
+
+    const candlesRow = document.getElementById('candlesRow');
+    const blowBtn = document.getElementById('blowBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const countRange = document.getElementById('countRange');
+    const sensitivity = document.getElementById('sensitivity');
+    const micStatus = document.getElementById('micStatus');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cakeMessage = document.getElementById('cakeMessage');
+    const giftForm = document.getElementById('giftForm');
+    const giftInput = document.getElementById('giftInput');
+    const giftStatus = document.getElementById('giftStatus');
+    const submitGift = document.getElementById('submitGift');
+
+    let candleCount = 18;
+    let candles = [];
+    let micStream = null;
+    let audioContext = null;
+    let analyser = null;
+    let listening = false;
+    let rafId = null;
+
+    function makeCandles(n){
+      candlesRow.innerHTML = '';
+      candles = [];
+
+      for(let i = 0; i < n; i++){
+        const c = document.createElement('div');
+        c.className = 'candle';
+        c.dataset.index = i;
+        c.title = 'คลิกเพื่อดับ';
+
+        const wick = document.createElement('div');
+        wick.className = 'wick';
+
+        const flame = document.createElement('div');
+        flame.className = 'flame';
+
+        const label = document.createElement('div');
+        label.className = 'candle-label';
+        label.textContent = i + 1;
+
+        c.appendChild(wick);
+        c.appendChild(flame);
+        c.appendChild(label);
+        c.addEventListener('click', () => extinguish(c));
+
+        candlesRow.appendChild(c);
+        candles.push(c);
+      }
+
+      updateCakeMessage();
+    }
+
+    function extinguish(candleEl){
+      if(!candleEl || candleEl.classList.contains('out')) return;
+
+      candleEl.classList.add('out');
+
+      const smoke = document.createElement('div');
+      smoke.style.position = 'absolute';
+      smoke.style.top = '-6px';
+      smoke.style.left = '50%';
+      smoke.style.transform = 'translateX(-50%)';
+      smoke.style.width = '22px';
+      smoke.style.height = '22px';
+      smoke.style.borderRadius = '50%';
+      smoke.style.background = 'radial-gradient(circle at 30% 30%, rgba(120,120,120,.18), rgba(150,150,150,.06))';
+      smoke.style.opacity = '.9';
+      smoke.style.pointerEvents = 'none';
+      smoke.style.transition = 'transform 900ms ease, opacity 900ms ease';
+      candleEl.appendChild(smoke);
+
+      requestAnimationFrame(() => {
+        smoke.style.transform = 'translateX(-50%) translateY(-40px) scale(1.8)';
+        smoke.style.opacity = '0';
+      });
+
+      setTimeout(() => smoke.remove(), 1100);
+      checkAllOut();
+    }
+
+    function extinguishAll(){
+      candles.forEach(c => extinguish(c));
+    }
+
+    function checkAllOut(){
+      const outCount = candles.filter(c => c.classList.contains('out')).length;
+      if(candles.length > 0 && outCount === candles.length){
+        showCongratsModal();
+      } else {
+        updateCakeMessage();
+      }
+    }
+
+    function updateCakeMessage(){
+      const remain = candles.filter(c => !c.classList.contains('out')).length;
+      if(remain === 0){
+        cakeMessage.textContent = 'ขอให้มีความสุขมาก ๆ 🎉';
+      } else if(remain <= 3){
+        cakeMessage.textContent = `เหลือ ${remain} เล่ม — ใกล้แล้ว!`;
+      } else {
+        cakeMessage.textContent = `สุขสันต์วันเกิด 18 ปี — เหลือ ${remain} เล่ม`;
+      }
+    }
+
+    async function startListening(){
+      if(listening) return;
+
+      try{
+        micStream = await navigator.mediaDevices.getUserMedia({audio:true, video:false});
+      } catch(e){
+        micStatus.textContent = 'ไมโครโฟน: ถูกปฏิเสธ/ไม่พร้อม';
+        alert('ไม่สามารถเข้าถึงไมโครโฟนได้ — กรุณาอนุญาตหรือใช้การคลิกเทียนแทน');
+        return;
+      }
+
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioContext.createMediaStreamSource(micStream);
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 1024;
+      analyser.smoothingTimeConstant = .6;
+      source.connect(analyser);
+      listening = true;
+      micStatus.textContent = 'ไมโครโฟน: กำลังฟัง — เป่าเข้ามา!';
+      animateListen();
+    }
+
+    function stopListening(){
+      if(!listening) return;
+      listening = false;
+      if(rafId) cancelAnimationFrame(rafId);
+      if(audioContext) audioContext.close();
+      audioContext = null;
+      if(micStream){
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      analyser = null;
+      micStatus.textContent = 'ไมโครโฟน: หยุดฟัง';
+      blowBtn.textContent = 'เป่า! (ใช้ไมโครโฟน)';
+      blowBtn.style.background = '';
+    }
+
+    function animateListen(){
+      const data = new Uint8Array(analyser.fftSize);
+      const thresh = calcThreshold();
+
+      function tick(){
+        analyser.getByteTimeDomainData(data);
+        let sum = 0;
+
+        for(let i = 0; i < data.length; i++){
+          const v = (data[i] - 128) / 128;
+          sum += v * v;
+        }
+
+        const rms = Math.sqrt(sum / data.length);
+        if(rms > thresh){
+          extinguishAll();
+          stopListening();
+          return;
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      tick();
+    }
+
+    function calcThreshold(){
+      const s = parseInt(sensitivity.value, 10) || 40;
+      const mapped = (101 - s) / 200;
+      return Math.max(.005, Math.min(.25, mapped));
+    }
+
+    function resetAll(){
+      stopListening();
+      makeCandles(candleCount);
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      confettiStop();
+      giftInput.value = '';
+      setGiftStatus('พิมพ์แล้วกดส่งได้เลย');
+      micStatus.textContent = 'ไมโครโฟน: ยังไม่เชื่อมต่อ';
+    }
+
+    function showCongratsModal(){
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden', 'false');
+      giftInput.focus();
+
+      try{
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.value = 880;
+        g.gain.value = .0001;
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start();
+        g.gain.exponentialRampToValueAtTime(.03, ctx.currentTime + .02);
+        o.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + .35);
+        g.gain.exponentialRampToValueAtTime(.00001, ctx.currentTime + 1.2);
+        setTimeout(() => { o.stop(); ctx.close(); }, 1400);
+      } catch(e){}
+
+      confettiStart();
+    }
+
+    let confettiRunning = false;
+    let confettiParticles = [];
+
+    function confettiStart(){
+      confettiCanvas.style.display = 'block';
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      confettiRunning = true;
+      confettiParticles = createParticles(120);
+      confettiLoop();
+    }
+
+    function confettiStop(){
+      confettiRunning = false;
+      confettiCanvas.style.display = 'none';
+    }
+
+    function createParticles(n){
+      const arr = [];
+      for(let i = 0; i < n; i++){
+        arr.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -Math.random() * confettiCanvas.height * .5,
+          vx: (Math.random() - .5) * 3,
+          vy: 2 + Math.random() * 4,
+          r: 6 + Math.random() * 8,
+          rot: Math.random() * 360,
+          rotSpeed: (Math.random() - .5) * 8,
+          color: `hsl(${Math.floor(Math.random() * 360)}, 70%, 50%)`,
+          life: 300 + Math.random() * 200
+        });
+      }
+      return arr;
+    }
+
+    function confettiLoop(){
+      const ctx = confettiCanvas.getContext('2d');
+
+      function frame(){
+        if(!confettiRunning){
+          ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          return;
+        }
+
+        ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiParticles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += .02;
+          p.rot += p.rotSpeed;
+          p.life--;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * .6);
+          ctx.restore();
+        });
+
+        confettiParticles = confettiParticles.filter(p => p.y < confettiCanvas.height + 50 && p.life > 0);
+        if(confettiParticles.length < 80){
+          confettiParticles = confettiParticles.concat(createParticles(40));
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      frame();
+    }
+
+    function setGiftStatus(text, type = ''){
+      giftStatus.textContent = text;
+      giftStatus.className = `gift-status ${type}`.trim();
+    }
+
+    async function sendGift(gift){
+      if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR')){
+        setGiftStatus('ยังไม่ได้ใส่ลิงก์ Google Apps Script ในไฟล์ index.html', 'error');
+        return;
+      }
+
+      submitGift.disabled = true;
+      setGiftStatus('กำลังส่ง...');
+
+      try{
+        const payload = new URLSearchParams({
+          gift,
+          pageUrl: location.href,
+          sentAt: new Date().toLocaleString('th-TH'),
+          userAgent: navigator.userAgent
+        });
+
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        });
+
+        setGiftStatus('ส่งเข้าเมลเรียบร้อยแล้ว 🎁', 'ok');
+        giftInput.value = '';
+      } catch(error){
+        setGiftStatus('ส่งไม่สำเร็จ ลองเช็กลิงก์ Apps Script อีกครั้ง', 'error');
+      } finally {
+        submitGift.disabled = false;
+      }
+    }
+
+    blowBtn.addEventListener('click', async () => {
+      if(!listening){
+        await startListening();
+        if(listening){
+          blowBtn.textContent = 'หยุดฟัง';
+          blowBtn.style.background = 'linear-gradient(180deg,#ffb4c3,#ff8aa0)';
+        }
+      } else {
+        stopListening();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      candleCount = 18;
+      resetAll();
+    });
+
+
+
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+      confettiStop();
+    });
+
+    giftForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const gift = giftInput.value.trim();
+      if(!gift){
+        setGiftStatus('กรุณาพิมพ์สิ่งที่อยากได้ก่อนนะ', 'error');
+        giftInput.focus();
+        return;
+      }
+      sendGift(gift);
+    });
+
+    window.addEventListener('resize', () => {
+      if(confettiCanvas.style.display !== 'none'){
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      }
+    });
+
+    makeCandles(candleCount);
+  </script>
+</body>
+</html>
